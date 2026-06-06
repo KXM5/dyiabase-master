@@ -23,8 +23,10 @@ There is no Docker Compose or separate worker. One `npm run dev` process serves 
 ### First-time environment
 
 1. `npm install`
-2. Copy `.env.example` → `.env.local` and fill in **real** values (placeholder `pk_test_xxxxx` / `sk_test_xxxxx` will fail at runtime and during `npm run build`).
-3. Set `DEMO_PASSWORD` for password-gated demo mode (recommended for smoke tests without signing in).
+2. Copy `.env.example` → `.env.local`
+3. **Leave Clerk keys unset** for local dev — `@clerk/nextjs` keyless mode auto-provisions keys (stored in `/.clerk/`, gitignored). Do not use placeholder `pk_test_xxxxx` values; they break runtime and build.
+4. Set `DEMO_PASSWORD` and `CALCULATOR_LICENSE_KEY` for demo mode and the pricing calculator smoke test.
+5. For `npm run build` / production, add real Clerk, Supabase, and Stripe keys to `.env.local`.
 
 ### Standard commands
 
@@ -56,7 +58,9 @@ Optional but useful: `DEMO_PASSWORD`, `OPENAI_API_KEY`, Stripe price IDs, `CALCU
 
 ### Gotchas
 
-- **Invalid Clerk keys**: Pages return 500 (`Publishable key not valid` or `useUser` outside `ClerkProvider`). Do not leave `.env.example` placeholders in `.env.local`.
+- **Clerk keyless mode**: `src/app/layout.tsx` always mounts `ClerkProvider`. With no Clerk env vars, dev server logs `[Clerk]: You are running in keyless mode.` and writes keys under `/.clerk/`.
+- **Invalid Clerk placeholders**: `pk_test_xxxxx` in `.env.local` breaks pages (`Publishable key not valid`). Omit Clerk vars entirely for keyless dev.
+- **Production build without secrets**: `npm run build` fails in `validateEnv()` when Clerk keys are missing (`NODE_ENV=production`). Use real keys before building.
 - **No automated tests**: There is no `npm test` script or test suite in the repo; verify with lint, build, and manual/demo flows.
 - **Build vs dev**: `validateEnv()` throws on missing vars in production (`NODE_ENV=production`); dev only logs warnings.
 - **Stripe webhooks**: Full subscription sync needs Stripe CLI forwarding to `/api/stripe/webhook` (optional for demo UI).

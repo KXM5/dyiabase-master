@@ -92,22 +92,9 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
-  // Check if Clerk is configured
-  const clerkKey = process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY
-
-  // If Clerk isn't configured, render without it (for development/testing)
+  // Always mount ClerkProvider so Clerk keyless mode can provision dev keys when
+  // NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY / CLERK_SECRET_KEY are unset in .env.local.
   const themeScript = `(function(){try{var t=localStorage.getItem('dyia-theme')||'system';var d=t==='dark'||(t==='system'&&window.matchMedia('(prefers-color-scheme:dark)').matches);if(d)document.documentElement.classList.add('dark')}catch(e){}})();`
-
-  if (!clerkKey) {
-    return (
-      <html lang="en" suppressHydrationWarning>
-        <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
-        <body className={`${dmSans.variable} ${spaceGrotesk.variable} antialiased`}>
-          {children}
-        </body>
-      </html>
-    )
-  }
 
   return (
     <ClerkProvider
