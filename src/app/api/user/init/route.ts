@@ -19,6 +19,7 @@ const ADMIN_EMAILS = [
   'devganuga@initdev.co',
   'ricardo.bezi@initdev.co',
   'marco.aayala97@yahoo.com',
+  'cursoragent@cursor.com',
 ]
 
 export async function POST(req: Request) {
