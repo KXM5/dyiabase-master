@@ -24,6 +24,7 @@ interface JobsProps {
   settings?: AppSettings
   showSuccess: (message: string) => void
   onOpenDyiaWithPrompt?: (prompt: string) => void
+  onOpenMapJob?: (jobId: string) => void
   isPro?: boolean
   initialCloseDayDate?: string | null
   onCloseDayDateConsumed?: () => void
@@ -51,7 +52,7 @@ interface TempExpenses {
 
 const MARKETING_SOURCES = ['Google', 'Facebook', 'Referral', 'Repeat Customer', 'Yelp', 'Craigslist', 'Instagram', 'Nextdoor', 'Thumbtack', 'HomeAdvisor', 'Website', 'Other']
 
-export function Jobs({ jobs, setJobs, userId, isDemoMode = false, selectedMonth, setSelectedMonth, settings, showSuccess, onOpenDyiaWithPrompt, isPro = false, initialCloseDayDate, onCloseDayDateConsumed, initialDraftDate, initialDraftStatus, onDraftConsumed }: JobsProps) {
+export function Jobs({ jobs, setJobs, userId, isDemoMode = false, selectedMonth, setSelectedMonth, settings, showSuccess, onOpenDyiaWithPrompt, onOpenMapJob, isPro = false, initialCloseDayDate, onCloseDayDateConsumed, initialDraftDate, initialDraftStatus, onDraftConsumed }: JobsProps) {
   const [editingJob, setEditingJob] = useState<AppJob | 'new' | null>(null)
   const [tempCustomers, setTempCustomers] = useState<TempCustomer[]>([])
   const [tempExpenses, setTempExpenses] = useState<TempExpenses>({ labor: 0, gas: 0, dumpFee: 0, dumpsterRental: 0, additional: 0 })
@@ -1693,6 +1694,21 @@ export function Jobs({ jobs, setJobs, userId, isDemoMode = false, selectedMonth,
                             )}
                             {job.notes && (
                               <div className="text-xs text-[var(--color-text-muted)] truncate max-w-[300px] sm:max-w-[400px]">{job.notes}</div>
+                            )}
+                            {job.address && (
+                              <button
+                                type="button"
+                                onClick={() => onOpenMapJob?.(job.id)}
+                                className="mt-1 inline-flex max-w-[300px] sm:max-w-[400px] items-center gap-1.5 text-xs text-[var(--color-text-muted)] hover:text-orange-600 dark:hover:text-orange-400 transition-colors"
+                                title="Show on Maps"
+                                aria-label={`Show ${job.customerName} on Maps`}
+                              >
+                                <svg className="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 21s7-4.35 7-11a7 7 0 10-14 0c0 6.65 7 11 7 11z" />
+                                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10.5h.01" />
+                                </svg>
+                                <span className="truncate">{job.address}</span>
+                              </button>
                             )}
                             {job.paymentStatus && job.paymentStatus !== 'not_requested' && (
                               <div className={`text-[10px] inline-flex w-fit px-1.5 py-0.5 rounded-full ${

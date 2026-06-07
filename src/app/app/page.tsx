@@ -26,20 +26,22 @@ const Customers = dynamic(() => import('@/components/app/Customers').then(m => (
 const MassEmail = dynamic(() => import('@/components/app/MassEmail').then(m => ({ default: m.MassEmail })), { ssr: false })
 const Assistant = dynamic(() => import('@/components/app/Assistant').then(m => ({ default: m.Assistant })), { ssr: false })
 const Calendar = dynamic(() => import('@/components/app/Calendar').then(m => ({ default: m.Calendar })), { ssr: false })
+const Maps = dynamic(() => import('@/components/app/Maps').then(m => ({ default: m.Maps })), { ssr: false })
 const Payments = dynamic(() => import('@/components/app/Payments').then(m => ({ default: m.Payments })), { ssr: false })
 const AdminPanel = dynamic(() => import('@/components/app/AdminPanel').then(m => ({ default: m.AdminPanel })), { ssr: false })
 const ProfitCalculator = dynamic(() => import('@/components/app/ProfitCalculator').then(m => ({ default: m.ProfitCalculator })), { ssr: false })
 const Intel = dynamic(() => import('@/components/app/Intel').then(m => ({ default: m.Intel })), { ssr: false })
 
-type View = 'dashboard' | 'jobs' | 'quotes' | 'quoteBuilder' | 'followUps' | 'calendar' | 'reports' | 'marketing' | 'customers' | 'massEmail' | 'assistant' | 'settings' | 'payments' | 'admin' | 'profitCalculator' | 'intel'
+type View = 'dashboard' | 'jobs' | 'quotes' | 'quoteBuilder' | 'followUps' | 'calendar' | 'maps' | 'reports' | 'marketing' | 'customers' | 'massEmail' | 'assistant' | 'settings' | 'payments' | 'admin' | 'profitCalculator' | 'intel'
 
 // Demo data for showcase
 const DEMO_JOBS: AppJob[] = [
-  { id: 'demo-1', date: getRelativeLocalDateInput(0), customerName: 'Johnson Family', source: 'Google', revenue: 450, labor: 80, gas: 25, dumpFee: 65, dumpsterRental: 0, additionalExpense: 0, numWorkers: 2, costPerWorker: 40, notes: 'Full garage cleanout' },
-  { id: 'demo-2', date: getRelativeLocalDateInput(-1), customerName: 'Mike\'s Restaurant', source: 'Referral', revenue: 800, labor: 150, gas: 40, dumpFee: 120, dumpsterRental: 150, additionalExpense: 0, numWorkers: 3, costPerWorker: 50, notes: 'Commercial kitchen equipment removal' },
-  { id: 'demo-3', date: getRelativeLocalDateInput(-2), customerName: 'Sarah Miller', source: 'Yelp', revenue: 275, labor: 60, gas: 20, dumpFee: 45, dumpsterRental: 0, additionalExpense: 0, numWorkers: 2, costPerWorker: 30, notes: 'Basement cleanout' },
-  { id: 'demo-4', date: getRelativeLocalDateInput(-3), customerName: 'Downtown Office Co', source: 'Website', revenue: 1200, labor: 200, gas: 50, dumpFee: 180, dumpsterRental: 200, additionalExpense: 50, additionalExpenseLabel: 'Supplies', numWorkers: 4, costPerWorker: 50, notes: 'Office furniture disposal' },
-  { id: 'demo-5', date: getRelativeLocalDateInput(-4), customerName: 'The Martinez Home', source: 'Google', revenue: 350, labor: 70, gas: 22, dumpFee: 55, dumpsterRental: 0, additionalExpense: 0, numWorkers: 2, costPerWorker: 35, notes: 'Attic cleanout' },
+  { id: 'demo-1', date: getRelativeLocalDateInput(0), customerName: 'Johnson Family', source: 'Google', revenue: 450, labor: 80, gas: 25, dumpFee: 65, dumpsterRental: 0, additionalExpense: 0, numWorkers: 2, costPerWorker: 40, notes: 'Full garage cleanout', address: '1200 Maple Dr, Austin, TX', status: 'scheduled', appointmentWindow: '8:00-10:00 AM', scheduledKind: 'job' },
+  { id: 'demo-2', date: getRelativeLocalDateInput(0), customerName: 'Mike\'s Restaurant', source: 'Referral', revenue: 0, estimateLow: 700, estimateHigh: 900, labor: 0, gas: 0, dumpFee: 0, dumpsterRental: 0, additionalExpense: 0, numWorkers: 3, costPerWorker: 50, notes: 'Commercial kitchen equipment removal estimate', address: '415 Congress Ave, Austin, TX', status: 'scheduled', appointmentWindow: '11:30 AM-12:30 PM', scheduledKind: 'estimate' },
+  { id: 'demo-3', date: getRelativeLocalDateInput(1), customerName: 'Sarah Miller', source: 'Yelp', revenue: 275, labor: 60, gas: 20, dumpFee: 45, dumpsterRental: 0, additionalExpense: 0, numWorkers: 2, costPerWorker: 30, notes: 'Basement cleanout', address: '2200 Barton Springs Rd, Austin, TX', status: 'scheduled', appointmentWindow: '2:00-4:00 PM', scheduledKind: 'job' },
+  { id: 'demo-4', date: getRelativeLocalDateInput(2), customerName: 'Downtown Office Co', source: 'Website', revenue: 1200, labor: 200, gas: 50, dumpFee: 180, dumpsterRental: 200, additionalExpense: 50, additionalExpenseLabel: 'Supplies', numWorkers: 4, costPerWorker: 50, notes: 'Office furniture disposal', address: '98 San Jacinto Blvd, Austin, TX', status: 'completed', appointmentWindow: '9:00-11:00 AM', scheduledKind: 'job' },
+  { id: 'demo-5', date: getRelativeLocalDateInput(4), customerName: 'The Martinez Home', source: 'Google', revenue: 0, labor: 0, gas: 0, dumpFee: 0, dumpsterRental: 0, additionalExpense: 0, numWorkers: 2, costPerWorker: 35, notes: 'Free attic cleanout estimate', address: '700 E Cesar Chavez St, Austin, TX', status: 'scheduled', appointmentWindow: '3:00-5:00 PM', scheduledKind: 'free_estimate' },
+  { id: 'demo-6', date: getRelativeLocalDateInput(5), customerName: 'Robert Hayes', source: 'Nextdoor', revenue: 0, estimateLow: 500, estimateHigh: 700, labor: 0, gas: 0, dumpFee: 0, dumpsterRental: 0, additionalExpense: 0, numWorkers: 2, costPerWorker: 40, notes: 'Hot tub removal - customer may reschedule', address: '1800 S Lamar Blvd, Austin, TX', status: 'cancelled', appointmentWindow: '1:00-2:00 PM', scheduledKind: 'estimate' },
 ]
 
 const DEMO_QUOTES: AppQuote[] = [
@@ -59,7 +61,7 @@ const DEMO_SETTINGS: AppSettings = {
   onboardingCompletedAt: null
 }
 
-const VALID_VIEWS: View[] = ['dashboard', 'jobs', 'quotes', 'quoteBuilder', 'followUps', 'calendar', 'reports', 'marketing', 'customers', 'massEmail', 'assistant', 'settings', 'payments', 'admin', 'profitCalculator', 'intel']
+const VALID_VIEWS: View[] = ['dashboard', 'jobs', 'quotes', 'quoteBuilder', 'followUps', 'calendar', 'maps', 'reports', 'marketing', 'customers', 'massEmail', 'assistant', 'settings', 'payments', 'admin', 'profitCalculator', 'intel']
 
 type SettingsTab = 'business' | 'financial' | 'expenses' | 'templates' | 'account'
 const VALID_SETTINGS_TABS: SettingsTab[] = ['business', 'financial', 'expenses', 'templates', 'account']
@@ -160,6 +162,7 @@ function AppPageContent() {
   const [hasNewIntel, setHasNewIntel] = useState(false)
   const [checkoutLoading, setCheckoutLoading] = useState(false)
   const [settingsInitialTab, setSettingsInitialTab] = useState<SettingsTab | null>(null)
+  const [selectedMapJobId, setSelectedMapJobId] = useState<string | null>(null)
   const [verifyingCheckout, setVerifyingCheckout] = useState(false)
   const checkoutTriggeredRef = useRef(false)
   const verifyAttemptedRef = useRef(false)
@@ -495,6 +498,11 @@ function AppPageContent() {
       console.error('Error refreshing counts:', err)
     }
   }, [supabase, userProfile?.id])
+
+  const openMapJob = useCallback((jobId: string) => {
+    setSelectedMapJobId(jobId)
+    setCurrentView('maps')
+  }, [setCurrentView])
 
   // Initialize user profile when Clerk user is loaded.
   // Guard with initAttemptedRef so this runs exactly once per mount
@@ -869,6 +877,7 @@ function AppPageContent() {
               setAssistantInitialPrompt(prompt)
               setCurrentView('assistant' as View)
             }}
+            onOpenMapJob={openMapJob}
             initialCloseDayDate={closeDayDateFromDashboard}
             onCloseDayDateConsumed={() => setCloseDayDateFromDashboard(null)}
             initialDraftDate={jobDraftDate}
@@ -977,11 +986,22 @@ function AppPageContent() {
           <Calendar
             jobs={jobs}
             onNavigate={(view) => setCurrentView(view as View)}
+            onOpenMapJob={openMapJob}
             onScheduleJob={(date) => {
               setJobDraftDate(date)
               setJobDraftStatus('scheduled')
               setCurrentView('jobs')
             }}
+          />
+        )
+      case 'maps':
+        return (
+          <Maps
+            jobs={jobs}
+            selectedJobId={selectedMapJobId}
+            isDemoMode={isDemoMode}
+            isPro={isPro}
+            onNavigate={(view) => setCurrentView(view as View)}
           />
         )
       case 'reports':

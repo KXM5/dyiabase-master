@@ -9,12 +9,13 @@ interface CalendarProps {
   onNavigate?: (view: string) => void
   initialDate?: string
   onScheduleJob?: (date: string) => void
+  onOpenMapJob?: (jobId: string) => void
 }
 
 const WEEKDAYS_FULL = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
 const WEEKDAYS_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 
-export function Calendar({ jobs, onNavigate, initialDate, onScheduleJob }: CalendarProps) {
+export function Calendar({ jobs, onNavigate, initialDate, onScheduleJob, onOpenMapJob }: CalendarProps) {
   const todayStr = formatLocalDateInput()
 
   const [currentMonth, setCurrentMonth] = useState(() => {
@@ -425,7 +426,21 @@ export function Calendar({ jobs, onNavigate, initialDate, onScheduleJob }: Calen
                               {job.address && (
                                 <div className="pt-2 border-t border-[var(--color-border-light)]">
                                   <p className="text-xs text-[var(--color-text-faint)]">Address</p>
-                                  <p className="text-xs text-[var(--color-text-muted)] leading-relaxed">{job.address}</p>
+                                  <div className="flex items-start gap-2 mt-0.5">
+                                    <p className="text-xs text-[var(--color-text-muted)] leading-relaxed flex-1">{job.address}</p>
+                                    <button
+                                      type="button"
+                                      onClick={() => onOpenMapJob?.(job.id)}
+                                      className="p-1 rounded-md text-orange-600 dark:text-orange-400 hover:bg-orange-500/10 transition-colors shrink-0"
+                                      title="Show on Maps"
+                                      aria-label={`Show ${job.customerName} on Maps`}
+                                    >
+                                      <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 21s7-4.35 7-11a7 7 0 10-14 0c0 6.65 7 11 7 11z" />
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10.5h.01" />
+                                      </svg>
+                                    </button>
+                                  </div>
                                 </div>
                               )}
                               <button
