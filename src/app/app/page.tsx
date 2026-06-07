@@ -26,20 +26,21 @@ const Customers = dynamic(() => import('@/components/app/Customers').then(m => (
 const MassEmail = dynamic(() => import('@/components/app/MassEmail').then(m => ({ default: m.MassEmail })), { ssr: false })
 const Assistant = dynamic(() => import('@/components/app/Assistant').then(m => ({ default: m.Assistant })), { ssr: false })
 const Calendar = dynamic(() => import('@/components/app/Calendar').then(m => ({ default: m.Calendar })), { ssr: false })
+const Maps = dynamic(() => import('@/components/app/Maps').then(m => ({ default: m.Maps })), { ssr: false })
 const Payments = dynamic(() => import('@/components/app/Payments').then(m => ({ default: m.Payments })), { ssr: false })
 const AdminPanel = dynamic(() => import('@/components/app/AdminPanel').then(m => ({ default: m.AdminPanel })), { ssr: false })
 const ProfitCalculator = dynamic(() => import('@/components/app/ProfitCalculator').then(m => ({ default: m.ProfitCalculator })), { ssr: false })
 const Intel = dynamic(() => import('@/components/app/Intel').then(m => ({ default: m.Intel })), { ssr: false })
 
-type View = 'dashboard' | 'jobs' | 'quotes' | 'quoteBuilder' | 'followUps' | 'calendar' | 'reports' | 'marketing' | 'customers' | 'massEmail' | 'assistant' | 'settings' | 'payments' | 'admin' | 'profitCalculator' | 'intel'
+type View = 'dashboard' | 'jobs' | 'quotes' | 'quoteBuilder' | 'followUps' | 'calendar' | 'maps' | 'reports' | 'marketing' | 'customers' | 'massEmail' | 'assistant' | 'settings' | 'payments' | 'admin' | 'profitCalculator' | 'intel'
 
 // Demo data for showcase
 const DEMO_JOBS: AppJob[] = [
-  { id: 'demo-1', date: getRelativeLocalDateInput(0), customerName: 'Johnson Family', source: 'Google', revenue: 450, labor: 80, gas: 25, dumpFee: 65, dumpsterRental: 0, additionalExpense: 0, numWorkers: 2, costPerWorker: 40, notes: 'Full garage cleanout' },
-  { id: 'demo-2', date: getRelativeLocalDateInput(-1), customerName: 'Mike\'s Restaurant', source: 'Referral', revenue: 800, labor: 150, gas: 40, dumpFee: 120, dumpsterRental: 150, additionalExpense: 0, numWorkers: 3, costPerWorker: 50, notes: 'Commercial kitchen equipment removal' },
-  { id: 'demo-3', date: getRelativeLocalDateInput(-2), customerName: 'Sarah Miller', source: 'Yelp', revenue: 275, labor: 60, gas: 20, dumpFee: 45, dumpsterRental: 0, additionalExpense: 0, numWorkers: 2, costPerWorker: 30, notes: 'Basement cleanout' },
-  { id: 'demo-4', date: getRelativeLocalDateInput(-3), customerName: 'Downtown Office Co', source: 'Website', revenue: 1200, labor: 200, gas: 50, dumpFee: 180, dumpsterRental: 200, additionalExpense: 50, additionalExpenseLabel: 'Supplies', numWorkers: 4, costPerWorker: 50, notes: 'Office furniture disposal' },
-  { id: 'demo-5', date: getRelativeLocalDateInput(-4), customerName: 'The Martinez Home', source: 'Google', revenue: 350, labor: 70, gas: 22, dumpFee: 55, dumpsterRental: 0, additionalExpense: 0, numWorkers: 2, costPerWorker: 35, notes: 'Attic cleanout' },
+  { id: 'demo-1', date: getRelativeLocalDateInput(0), customerName: 'Johnson Family', source: 'Google', revenue: 450, estimateLow: 400, estimateHigh: 500, appointmentWindow: '9:00 AM - 11:00 AM', scheduledKind: 'job', labor: 80, gas: 25, dumpFee: 65, dumpsterRental: 0, additionalExpense: 0, numWorkers: 2, costPerWorker: 40, notes: 'Full garage cleanout', status: 'scheduled', address: '1200 Maple Dr' },
+  { id: 'demo-2', date: getRelativeLocalDateInput(1), customerName: 'Mike\'s Restaurant', source: 'Referral', revenue: 800, estimateLow: 750, estimateHigh: 900, appointmentWindow: '12:00 PM - 2:00 PM', scheduledKind: 'estimate', labor: 150, gas: 40, dumpFee: 120, dumpsterRental: 150, additionalExpense: 0, numWorkers: 3, costPerWorker: 50, notes: 'Commercial kitchen equipment removal', status: 'scheduled', address: '412 Market St' },
+  { id: 'demo-3', date: getRelativeLocalDateInput(2), customerName: 'Sarah Miller', source: 'Yelp', revenue: 275, estimateLow: 250, estimateHigh: 350, appointmentWindow: '2:30 PM - 4:00 PM', scheduledKind: 'free_estimate', labor: 60, gas: 20, dumpFee: 45, dumpsterRental: 0, additionalExpense: 0, numWorkers: 2, costPerWorker: 30, notes: 'Basement cleanout', status: 'scheduled', address: '305 Pine Rd' },
+  { id: 'demo-4', date: getRelativeLocalDateInput(3), customerName: 'Downtown Office Co', source: 'Website', revenue: 1200, estimateLow: 1100, estimateHigh: 1300, appointmentWindow: '8:00 AM - 10:30 AM', scheduledKind: 'job', labor: 200, gas: 50, dumpFee: 180, dumpsterRental: 200, additionalExpense: 50, additionalExpenseLabel: 'Supplies', numWorkers: 4, costPerWorker: 50, notes: 'Office furniture disposal', status: 'in_progress', address: '88 Commerce Blvd' },
+  { id: 'demo-5', date: getRelativeLocalDateInput(4), customerName: 'The Martinez Home', source: 'Google', revenue: 350, estimateLow: 325, estimateHigh: 425, appointmentWindow: '11:00 AM - 1:00 PM', scheduledKind: 'job', labor: 70, gas: 22, dumpFee: 55, dumpsterRental: 0, additionalExpense: 0, numWorkers: 2, costPerWorker: 35, notes: 'Attic cleanout', status: 'scheduled', address: '77 Birch Ln' },
 ]
 
 const DEMO_QUOTES: AppQuote[] = [
@@ -59,7 +60,7 @@ const DEMO_SETTINGS: AppSettings = {
   onboardingCompletedAt: null
 }
 
-const VALID_VIEWS: View[] = ['dashboard', 'jobs', 'quotes', 'quoteBuilder', 'followUps', 'calendar', 'reports', 'marketing', 'customers', 'massEmail', 'assistant', 'settings', 'payments', 'admin', 'profitCalculator', 'intel']
+const VALID_VIEWS: View[] = ['dashboard', 'jobs', 'quotes', 'quoteBuilder', 'followUps', 'calendar', 'maps', 'reports', 'marketing', 'customers', 'massEmail', 'assistant', 'settings', 'payments', 'admin', 'profitCalculator', 'intel']
 
 type SettingsTab = 'business' | 'financial' | 'expenses' | 'templates' | 'account'
 const VALID_SETTINGS_TABS: SettingsTab[] = ['business', 'financial', 'expenses', 'templates', 'account']
@@ -982,6 +983,14 @@ function AppPageContent() {
               setJobDraftStatus('scheduled')
               setCurrentView('jobs')
             }}
+          />
+        )
+      case 'maps':
+        return (
+          <Maps
+            jobs={jobs}
+            onNavigate={(view) => setCurrentView(view as View)}
+            showSuccess={showSuccess}
           />
         )
       case 'reports':
